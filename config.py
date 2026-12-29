@@ -13,7 +13,7 @@ APP_NAME = "DFIR Toolkit"
 APP_VERSION = "0.1.0"
 APP_AUTHOR = "Stian Thompsen"
 APP_DESCRIPTION = (
-    " A python-based toolkit for digital forensics "
+    "A Python-based toolkit for digital forensics "
     "analysis, evidence handling, and incident response."
 )
 
@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_WORKSPACE_DIR = Path.home() / "dfir-cases"
 
 # ---------------------------------------------
-# Timestamp configuration
+# Timestamp Configuration
 # ---------------------------------------------
 UTC_TIMEZONE = "UTC"
 LOCAL_TIMEZONE = "Europe/Oslo"
