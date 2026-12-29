@@ -1,62 +1,81 @@
-
 """
 Visual identity and banner for DFIR Toolkit.
 """
 
-from rich.console import Console
 from rich.panel import Panel
-from rich.text import Text
 from rich.table import Table
+from rich.text import Text
 
 from config import APP_NAME, APP_VERSION, APP_DESCRIPTION, APP_AUTHOR
+from interface.theme import console
 
 
-console = Console()
+# ---------------------------------------------
+# Application Logo
+# ---------------------------------------------
+LOGO = """
+██████╗ ███████╗██╗██████╗
+██╔══██╗██╔════╝██║██╔══██╗
+██║  ██║█████╗  ██║██████╔╝
+██║  ██║██╔══╝  ██║██╔══██╗
+██████╔╝██║     ██║██║  ██║
+╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝
+""".strip("\n")
 
 
-def display_banner():
+# ---------------------------------------------
+# Banner Construction
+# ---------------------------------------------
+def build_banner(width: int) -> Panel:
     """
-    Display the DFIR Toolkit application banner.
+    Build and return the DFIR Toolkit application banner.
+
+    Args:
+        width: Available terminal width in characters.
+
+    Returns:
+        A Rich Panel containing the application banner.
     """
 
-    # Create the ASCII logo.
-    logo = Text(justify="center")
-    logo.append("██████╗ ███████╗██╗██████╗\n", style="bold bright_cyan")
-    logo.append("██╔══██╗██╔════╝██║██╔══██╗\n", style="bold bright_cyan")
-    logo.append("██║  ██║█████╗  ██║██████╔╝\n", style="bold bright_cyan")
-    logo.append("██║  ██║██╔══╝  ██║██╔══██╗\n", style="bold bright_cyan")
-    logo.append("██████╔╝██║     ██║██║  ██║\n", style="bold bright_cyan")
-    logo.append("╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝", style="bold bright_cyan")
+    # Use a compact logo on narrow terminals.
+    logo = Text(
+        LOGO if width >= 40 else "DFIR",
+        style="logo",
+        justify="center"
+    )
 
-    # Create the centered subtitle.
+    # Application version.
+    version = Text(
+        f"Version {APP_VERSION}",
+        style="muted"
+    )
+
+    # Application subtitle.
     subtitle = Text(
         "DIGITAL FORENSICS & INCIDENT RESPONSE",
-        style="bold bright_white",
+        style="subtitle",
         justify="center"
     )
 
-    # Create the centered description.
+    # Application description.
     description = Text(
         APP_DESCRIPTION,
-        style="italic bright_black",
+        style="description",
         justify="center"
     )
 
-    # Create the developer credit.
+    # Developer credit.
     author = Text(
         f"Developed by {APP_AUTHOR}",
-        style="dim",
+        style="muted",
         justify="right"
     )
 
-    # Create the banner layout.
+    # Assemble the banner layout.
     layout = Table.grid(expand=True)
+    layout.add_column()
 
-    layout.add_column(justify="left")
-    layout.add_row(
-        Text(f"Version {APP_VERSION}", style="dim")
-    )
-
+    layout.add_row(version)
     layout.add_row("")
     layout.add_row("")
     layout.add_row(logo)
@@ -68,13 +87,22 @@ def display_banner():
     layout.add_row("")
     layout.add_row(author)
 
-    # Put the layout inside a panel.
-    panel = Panel(
+    # Create and return the banner panel.
+    return Panel(
         layout,
-        title=f"[bold bright_red]{APP_NAME}[/bold bright_red]",
-        border_style="bright_cyan",
+        title=Text(APP_NAME, style="title"),
+        border_style="border",
         padding=(1, 3),
         expand=True
     )
 
-    console.print(panel)
+
+# ---------------------------------------------
+# Banner Display
+# ---------------------------------------------
+def display_banner() -> None:
+    """
+    Display the application banner in the terminal.
+    """
+
+    console.print(build_banner(console.width))
