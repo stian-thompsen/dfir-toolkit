@@ -19,14 +19,22 @@ venv/
 *.sqlite
 *.sqlite3
 
-# Logs
+# SQLite auxiliary files
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Logs and temporary files
 *.log
 *.tmp
 
-# Environment
+# Environment variables
 .env
+.env.*
+!.env.example
 
-# Testing
+# Testing and coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
