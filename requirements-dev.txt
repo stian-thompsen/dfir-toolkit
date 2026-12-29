@@ -1,0 +1,7 @@
+# DFIR Toolkit - Development dependencies
+
+# Include runtime dependencies
+-r requirements.txt
+
+# Testing
+pytest==9.2.0
