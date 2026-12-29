@@ -1,118 +1,96 @@
 # DFIR Toolkit
-## Digital Forensics & Incident Response Toolkit
-A Python-based command-line toolkit for digital forensic analysis, file examination, evidence integrity verification and structured reporting.
 
-## Project Overview
-DFIR Toolkit is an independent software development project focused on building practical tools for digital forensic investigations.
+DFIR Toolkit is a Python command-line project for digital forensics and incident response by Stian Thompsen. Its goal is to help an investigator trace a finding back to the file examined, the checks performed and the results recorded.
 
-The objective is to develop a modular, reliable and well-documented toolkit for examining digital files, extracting metadata, verifying file integrity and organizing technical findings.
+**Development status · 0.1.0 in progress**  
+You can preview the Rich terminal banner and shared theme. The main menu, case management and forensic analysis are still in development. The preview displays the interface and exits without creating a case or examining files.
 
-The project is developed primarily in Python and is intended to support macOS, Windows and Linux.
+## Preview the interface
 
-## Project Objectives
-The main objectives are to:
-- Develop practical tools for digital forensic analysis.
-- Understand file systems and binary file structures.
-- Implement cryptographic hashing and integrity verification.
-- Extract and examine file metadata.
-- Identify duplicate files and file signature discrepancies.
-- Build chronological timelines from digital artifacts.
-- Generate structured and reproducible analysis reports.
-- Apply professional software engineering practices.
+Use Python 3.13. Development currently takes place on macOS. Windows and Linux are planned targets.
 
-## Planned Features
-1. Module	Description	Status
-2. File Scanner	Recursively examine files and directories	Planned
-3. Hash Analyzer	Calculate SHA-256 and SHA-512 hashes	Planned
-4. Metadata Analyzer	Extract file metadata and EXIF information	Planned
-5. Duplicate Detector	Identify files with identical content	Planned
-6. Signature Analyzer	Identify file types using file signatures	Planned
-7. Timeline Analyzer	Organize digital events chronologically	Planned
-8. Evidence Logger	Document analysis activities and evidence handling	Planned
-9. Report Generator	Generate structured investigation reports	Planned
+From the repository root, create and activate a virtual environment. Skip this step if the project's environment is already active.
 
-## Technology Stack
-- Python 3.13
-- SQLite
-- Rich
-- Pillow
-- Git and GitHub
-- unittest / pytest
+### macOS or Linux
 
-## Development Principles
-The project follows these principles:
-
-Evidence Integrity
-> Cryptographic hashes are used to verify file integrity and detect changes.
-
-Reproducibility
-> Analysis methods, parameters and results should be documented so that another person can repeat the analysis.
-
-Traceability
-> Relevant operations, timestamps and data sources should be recorded.
-
-Non-destructive Analysis
-> Original evidence files should never intentionally be modified during analysis.
-
-Transparency
-> Technical observations must be distinguished from interpretations and assumptions.
-
-Testing
-> Individual modules should be verified through automated tests.
-
-Modularity
-> Each analysis component should be independent, maintainable and reusable.
-
-
-## Project Structure
-```
-dfir-toolkit/
-│
-├── main.py
-├── config.py
-├── requirements.txt
-│
-├── modules/
-│   ├── __init__.py
-│   ├── file_scanner.py
-│   ├── hash_analyzer.py
-│   ├── metadata_analyzer.py
-│   ├── duplicate_detector.py
-│   ├── signature_analyzer.py
-│   ├── timeline_analyzer.py
-│   └── evidence_logger.py
-│
-├── reports/
-├── database/
-├── tests/
-├── docs/
-│
-├── .gitignore
-└── README.md
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
 ```
 
-## Development Status
-Current phase: Initial project setup
-The development environment is configured with Python 3.13 and a dedicated virtual environment.
-The Git repository and initial project documentation are being established.
-Features will be implemented incrementally, with emphasis on testing, reliability and documentation.
+### Windows PowerShell
 
-## Ethical Considerations
-This project is intended for educational purposes and legitimate digital forensic research.
-Testing will use synthetic data, personally created test files and other lawfully obtained datasets.
-The toolkit is not intended to access systems or data without authorization.
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-## Future Development
-Potential improvements include:
+### Install and run
 
-- Additional file format support.
-- Binary file inspection.
-- Advanced metadata analysis.
-- Improved forensic reporting.
-- Integration with established forensic analysis tools.
-- Expanded automated testing.
-- Cross-platform compatibility testing.
+```bash
+python -m pip install -r requirements.txt
+python -c "from interface.banner import display_banner; display_banner()"
+```
 
-## Disclaimer
-DFIR Toolkit is an independent development project. It is not an officially validated forensic platform and should not be used as the sole basis for conclusions in criminal investigations.
-All findings must be independently verified and interpreted within their technical context.
+You should see the version in the upper left, a centered DFIR logo and the developer credit in the lower right. Narrow terminals use a compact logo.
+
+For development, install `requirements-dev.txt` in place of `requirements.txt`. It includes the runtime dependencies and pytest.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip check
+```
+
+## First milestone — verify one file from start to finish
+
+The first planned release will focus on a single question. **Does the working copy still match the file registered in this case?**
+
+1. **Create or reopen a case.** Record a case ID, investigator and creation time in a per-case SQLite database.
+2. **Register a file.** Record its source path, size and SHA-256 digest. Assign a unique evidence ID.
+3. **Verify a working copy.** Hash the copy independently and compare both digests. If the copy is incomplete, unreadable or mismatched, record the failure and stop before analysis.
+4. **Recheck integrity.** Compare the working copy against the stored digest before analysis. Preserve earlier results so changes remain visible.
+5. **Export a JSON report.** Include evidence IDs, timestamps, toolkit version, methods, results and any errors.
+
+The planned audit log will record actions and outcomes throughout this workflow. A matching digest supports a content comparison. It cannot establish who created a file or how it was handled before registration.
+
+## Project structure
+
+| Path | Responsibility | Status |
+| --- | --- | --- |
+| `config.py` | Application metadata, workspace path and shared defaults | Implemented |
+| `interface/banner.py` | Build and display the responsive banner | Implemented |
+| `interface/theme.py` | Define Rich styles and the shared console | Implemented |
+| `main.py`, `interface/menu.py`, `interface/display.py` | Start the application, handle menu choices and present results | Next |
+| `core/` | Manage cases, evidence, SQLite storage and audit events | Planned |
+| `analysis/` | Examine files independently of the terminal interface | Planned |
+| `reporting/` | Export findings from stored case results | Planned |
+| `tests/` | Check individual modules and the full case workflow with pytest | Planned |
+
+The interface handles user interaction. Analysis functions will accept inputs and return results without depending on Rich or an open case. This keeps them usable in automated tests and other interfaces.
+
+## Case data and forensic practices
+
+The configured default workspace is `~/dfir-cases/`, separate from the source repository. The planned case layout keeps the database, working copies, results, reports and logs together under each case ID.
+
+- **Source preservation.** Work on verified copies. Keep original evidence and real case data out of the repository.
+- **Time handling.** Record toolkit events in UTC. Preserve original timestamp values and flag missing or ambiguous time zones.
+- **Reproducibility.** Record the inputs, parameters and software version needed to repeat each check. Separate observations from interpretations.
+- **Testing.** Use synthetic fixtures to check known hashes, empty files, interrupted imports and failed reads. Change one byte in a verified copy and confirm that the next check detects the change and preserves the original result.
+
+## Further development
+
+| Area | Planned capability |
+| --- | --- |
+| File inventory | Scan directories recursively and record files that could not be read |
+| Hashing and duplicates | Add SHA-512 and identify files with matching content |
+| Metadata | Extract image and EXIF metadata with Pillow |
+| File signatures | Compare file headers with filename extensions and flag discrepancies for review |
+| Timelines | Organize events chronologically while preserving timestamp sources and uncertainty |
+| Reporting | Add HTML and PDF exports alongside JSON |
+| Portability | Test installation and behavior on macOS, Windows and Linux |
+
+## Intended use and limitations
+
+This independent project is intended for education and authorized forensic research. Use synthetic files, your own test data or datasets you have permission to examine.
+
+DFIR Toolkit has not been validated for operational investigations. Independently verify findings before drawing conclusions. The planned audit log alone cannot establish a complete chain of custody.
