@@ -1,2 +1,5 @@
 # DFIR Toolkit - External dependencies
-# No external dependencies are required yet.
+
+rich
+Pillow
+pytest
