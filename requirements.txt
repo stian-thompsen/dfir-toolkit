@@ -1,5 +1,10 @@
 # DFIR Toolkit - External dependencies
 
-rich
-Pillow
-pytest
+# CLI interface
+rich==15.0.0
+
+# Image analysis
+Pillow==13.0.0
+
+# Testing
+pytest==9.2.0
