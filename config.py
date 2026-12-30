@@ -38,3 +38,7 @@ LOG_FORMAT = (
 )
 LOG_DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
+# ---------------------------------------------
+# Analysis Defaults
+# ---------------------------------------------
+DEFAULT_HASH_ALGORITHM = "sha256"
