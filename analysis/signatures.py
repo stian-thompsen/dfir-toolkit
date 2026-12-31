@@ -8,6 +8,12 @@ SIGNATURES: tuple[tuple[bytes, str], ...] = (
     (b"\x89PNG\r\n\x1a\n", "PNG"),
     (b"%PDF-", "PDF"),
     (b"PK\x03\x04", "ZIP"),
+    (b"SQLite format 3\x00", "SQLite"),
+    (b"GIF87a", "GIF"),
+    (b"GIF89a", "GIF"),
+    (b"\x7fELF", "ELF"),
+    (b"\x1f\x8b", "GZIP"),
+    (b"MZ", "PE"),
 )
 
 VALID_EXTENSIONS: dict[str, frozenset[str]] = {
@@ -15,6 +21,11 @@ VALID_EXTENSIONS: dict[str, frozenset[str]] = {
     "PNG": frozenset({".png"}),
     "PDF": frozenset({".pdf"}),
     "ZIP": frozenset({".zip", ".docx", ".xlsx", ".pptx"}),
+    "SQLite": frozenset({".sqlite", ".sqlite3", ".db"}),
+    "GIF": frozenset({".gif"}),
+    "ELF": frozenset({"", ".elf", ".so", ".bin"}),
+    "GZIP": frozenset({".gz", ".gzip", ".tgz"}),
+    "PE": frozenset({".exe", ".dll", ".sys", ".scr"}),
 }
 
 def read_header(path: Path, num_bytes: int = 16) -> bytes:
