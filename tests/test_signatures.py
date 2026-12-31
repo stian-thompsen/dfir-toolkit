@@ -3,7 +3,7 @@
 from pathlib import Path
 import pytest
 
-from analysis.signatures import read_header
+from analysis.signatures import identify_type, read_header
 
 def test_read_header_returns_first_bytes(tmp_path: Path) -> None:
     sample = tmp_path / "sample.bin"
@@ -11,3 +11,12 @@ def test_read_header_returns_first_bytes(tmp_path: Path) -> None:
 
     assert read_header(sample, num_bytes=8) == b"\x89PNG\r\n\x1a\n"
 
+def test_identify_type_detects_png() -> None:
+    header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+
+    assert identify_type(header) == "PNG"
+
+def test_identify_type_returns_none_for_unknown() -> None:
+    header = b"\xde\xad\xbe\xef\x01\x02\x03\x04"
+
+    assert identify_type(header) is None
