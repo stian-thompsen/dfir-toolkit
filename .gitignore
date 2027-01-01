@@ -38,3 +38,6 @@ venv/
 .coverage
 .coverage.*
 htmlcov/
+
+# AI
+GEMINI.md
